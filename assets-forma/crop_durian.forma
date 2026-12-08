@@ -1,0 +1,68 @@
+# 海南树熟榴莲树 (Hainan Tree-Ripened Durian Tree) — 粗壮枝干 + 阔叶树冠 + 老茎生果(枝下垂挂金黄带刺榴莲)
+# Grounded at z0=0, total height ~5.2m
+
+# 1. Sturdy orchard trunk
+trunk = revolve([
+  (0.42, 0.0),
+  (0.32, 0.45),
+  (0.26, 1.25),
+  (0.24, 2.35),
+  (0.20, 3.05)
+], segs=10)
+  | mat("durian_bark", color=(0.42, 0.30, 0.21), roughness=0.84)
+
+# 2. Strong outward-spreading horizontal boughs (cauliflory branches where durians hang!)
+_b_prof = [(0.11 * cos(2 * pi * i / 8), 0.11 * sin(2 * pi * i / 8)) for i in range(8)]
+bough_e = sweep(_b_prof, bezier([(0.0, 0.0, 2.45), (0.65, 0.12, 2.75), (1.35, 0.18, 2.95)], segs=8), scale_end=0.45)
+  | mat("durian_bark", color=(0.42, 0.30, 0.21), roughness=0.84)
+
+bough_w = sweep(_b_prof, bezier([(0.0, 0.0, 2.50), (-0.68, -0.15, 2.82), (-1.38, -0.22, 3.00)], segs=8), scale_end=0.45)
+  | mat("durian_bark", color=(0.42, 0.30, 0.21), roughness=0.84)
+
+bough_n = sweep(_b_prof, bezier([(0.0, 0.0, 2.55), (-0.12, 0.65, 2.88), (-0.18, 1.32, 3.08)], segs=8), scale_end=0.45)
+  | mat("durian_bark", color=(0.42, 0.30, 0.21), roughness=0.84)
+
+bough_s = sweep(_b_prof, bezier([(0.0, 0.0, 2.40), (0.14, -0.65, 2.72), (0.20, -1.30, 2.92)], segs=8), scale_end=0.45)
+  | mat("durian_bark", color=(0.42, 0.30, 0.21), roughness=0.84)
+
+# 3. Iconic spiky golden-olive Durian fruit prototype
+_d_core = sphere(0.19) | scale(0.92, 0.92, 1.18)
+_spike = cone(0.055, 0.008, 0.11, segs=4) | rot(0, 90, 0) | move(0.16, 0, 0)
+_ring_mid = _spike | radial(8, r=0, axis=z)
+_ring_hi = cone(0.048, 0.008, 0.10, segs=4) | rot(0, 62, 0) | move(0.14, 0, 0.10) | radial(6, r=0, axis=z)
+_ring_lo = cone(0.048, 0.008, 0.10, segs=4) | rot(0, 118, 0) | move(0.14, 0, -0.10) | radial(6, r=0, axis=z)
+_d_stem = cyl(0.022, 0.28, segs=6) | move(0, 0, 0.28)
+_durian_proto = _d_core
+  | add(_ring_mid)
+  | add(_ring_hi)
+  | add(_ring_lo)
+  | add(_d_stem)
+  | mat("durian_fruit", color=(0.74, 0.68, 0.20), roughness=0.58)
+
+# 8 hanging tree-ripened durians directly under the boughs!
+durians = inst(_durian_proto,
+  at=[
+    (0.72, 0.12, 2.38), (1.18, 0.16, 2.52),
+    (-0.74, -0.15, 2.44), (-1.20, -0.20, 2.58),
+    (-0.12, 0.72, 2.50), (-0.16, 1.16, 2.64),
+    (0.14, -0.72, 2.36), (0.18, -1.14, 2.50)
+  ],
+  rot=[(0, 0, i * 45) for i in range(8)],
+  name="durian"
+)
+
+# 4. Broad lush layered orchard canopy
+canopy_center = sphere(1.55) | scale(1.18, 1.18, 0.72) | move(0.0, 0.0, 4.18)
+  | mat("durian_leaf_deep", color=(0.15, 0.42, 0.19), roughness=0.64)
+
+canopy_ring_1 = sphere(1.10) | scale(1.10, 1.05, 0.65) | move(1.22, 0.22, 3.62)
+  | add(sphere(1.12) | scale(1.10, 1.05, 0.65) | move(-1.25, -0.24, 3.68))
+  | mat("durian_leaf_mid", color=(0.22, 0.52, 0.22), roughness=0.60)
+
+canopy_ring_2 = sphere(1.06) | scale(1.05, 1.12, 0.64) | move(-0.18, 1.20, 3.72)
+  | add(sphere(1.08) | scale(1.05, 1.12, 0.64) | move(0.22, -1.18, 3.58))
+  | mat("durian_leaf_mid", color=(0.24, 0.54, 0.23), roughness=0.60)
+
+canopy_top = sphere(0.95) | scale(1.15, 1.10, 0.58) | move(0.08, -0.05, 4.82)
+  | mat("durian_leaf_sun", color=(0.34, 0.64, 0.24), roughness=0.55)
+

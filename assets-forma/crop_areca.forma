@@ -1,0 +1,90 @@
+# 海南槟榔树 (Areca Palm) — 细长节环树干 + 翠绿叶鞘 + 垂挂槟榔果串 + 羽状拱形棕榈冠
+# Grounded at z0=0, total height ~5.9m
+
+# 1. Ringed slender palm trunk via revolve
+trunk = revolve([
+  (0.28, 0.0),
+  (0.21, 0.35),
+  (0.17, 0.8),
+  (0.185, 0.86),
+  (0.16, 1.35),
+  (0.175, 1.41),
+  (0.15, 1.9),
+  (0.165, 1.96),
+  (0.142, 2.45),
+  (0.155, 2.51),
+  (0.135, 3.0),
+  (0.148, 3.06),
+  (0.128, 3.55),
+  (0.14, 3.61),
+  (0.122, 4.1),
+  (0.132, 4.16),
+  (0.118, 4.65)
+], segs=12)
+  | mat("areca_bark", color=(0.56, 0.48, 0.38), roughness=0.82)
+
+# 2. Smooth emerald crownshaft
+crownshaft = revolve([
+  (0.122, 4.60),
+  (0.138, 4.85),
+  (0.132, 5.20),
+  (0.105, 5.45)
+], segs=12)
+  | mat("crownshaft_green", color=(0.24, 0.56, 0.24), roughness=0.52)
+
+# 3. Hanging betel nut clusters (槟榔果串)
+_nut = sphere(0.065) | scale(0.85, 0.85, 1.25)
+_nut_cluster_raw = _nut | move(0, 0, 0)
+  | add(_nut, at=[
+      (0.08, 0.04, -0.08), (-0.07, 0.06, -0.09), (0.01, -0.08, -0.07),
+      (0.06, -0.05, -0.18), (-0.06, -0.04, -0.17), (0.0, 0.07, -0.19),
+      (0.02, 0.0, -0.28)
+    ])
+_stem = cyl(0.018, 0.36, segs=6) | move(0, 0, -0.12)
+_bunch = _nut_cluster_raw | add(_stem)
+  | mat("areca_nuts", color=(0.64, 0.74, 0.18), roughness=0.38)
+
+nuts = inst(_bunch,
+  at=[(0.19, 0.0, 4.58), (-0.095, 0.165, 4.55), (-0.095, -0.165, 4.56)],
+  rot=[(0, 14, 0), (0, 14, 120), (0, 14, 240)],
+  name="nut_bunch"
+)
+
+# 4. Lower graceful arching palm fronds (7 wide broad horizontal fronds)
+_frond_path_low = bezier([
+  (0.06, 0.0, 0.0),
+  (0.68, 0.0, 0.44),
+  (1.48, 0.0, 0.28),
+  (2.18, 0.0, -0.35)
+], segs=10)
+_frond_prof = [(-0.28, -0.02), (0.0, 0.05), (0.28, -0.02), (0.0, -0.03)]
+_frond_low = sweep(_frond_prof, _frond_path_low, scale_end=0.14)
+  | mat("palm_frond_deep", color=(0.18, 0.54, 0.22), roughness=0.58)
+
+fronds_low = inst(_frond_low,
+  at=[(0, 0, 5.28) for i in range(7)],
+  rot=[(0, 0, i * 51.4) for i in range(7)],
+  name="frond_low"
+)
+
+# 5. Upper sunlit crown fronds (5 upright broad fronds)
+_frond_path_high = bezier([
+  (0.04, 0.0, 0.0),
+  (0.44, 0.0, 0.58),
+  (0.98, 0.0, 0.78),
+  (1.56, 0.0, 0.48)
+], segs=10)
+_frond_prof_hi = [(-0.22, -0.015), (0.0, 0.04), (0.22, -0.015), (0.0, -0.025)]
+_frond_high = sweep(_frond_prof_hi, _frond_path_high, scale_end=0.12)
+  | mat("palm_frond_sun", color=(0.30, 0.68, 0.26), roughness=0.52)
+
+fronds_high = inst(_frond_high,
+  at=[(0, 0, 5.38) for i in range(5)],
+  rot=[(0, 0, 25 + i * 72) for i in range(5)],
+  name="frond_high"
+)
+
+# Central young spear leaf
+spear = cone(0.05, 0.008, 0.95, segs=8) | align_z0(5.35)
+  | mat("palm_spear", color=(0.45, 0.76, 0.28), roughness=0.45)
+

@@ -1,0 +1,27 @@
+# 琼崖数字孪生居民基础模型 (Stylized Low-Poly Hainan Digital Twin Resident Avatar)
+# Clean named parts for per-resident runtime tinting & procedural walk animation in Three.js.
+# Height ~1.78m, Grounded at z0=0.
+
+legs = cyl(0.10, 0.54, segs=8, z0=0.02) | move(-0.12, 0, 0)
+  | add(cyl(0.10, 0.54, segs=8, z0=0.02) | move(0.12, 0, 0))
+  | mat("avatar_pants", color=(0.24, 0.30, 0.38), roughness=0.78)
+
+torso = cone(0.28, 0.21, 0.64, segs=10, z0=0.52)
+  | bevel(top_rim, 0.04, segs=1)
+  | mat("avatar_tunic", color=(0.18, 0.62, 0.56), roughness=0.62)
+
+arms = cyl(0.075, 0.46, segs=8) | rot(0, 14, 0) | move(-0.31, 0, 0.88)
+  | add(cyl(0.075, 0.46, segs=8) | rot(0, -14, 0) | move(0.31, 0, 0.88))
+  | mat("avatar_sleeves", color=(0.94, 0.88, 0.76), roughness=0.70)
+
+head = sphere(0.22) | move(0, 0, 1.38)
+  | mat("avatar_skin", color=(0.96, 0.80, 0.66), roughness=0.64)
+
+# Iconic Hainan woven bamboo sunhat (海南竹笠)
+hat = cone(0.46, 0.04, 0.24, segs=12, z0=1.52)
+  | mat("avatar_hat", color=(0.82, 0.68, 0.36), roughness=0.80)
+
+# Tier shoulder sash / emblem accent
+badge = torus(0.20, 0.035) | move(0, 0, 1.14)
+  | mat("avatar_badge", color=(0.92, 0.74, 0.24), metallic=0.80, roughness=0.28)
+

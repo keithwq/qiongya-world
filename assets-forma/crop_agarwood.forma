@@ -1,0 +1,64 @@
+# 海南沉香古树 (Hainan Agarwood / Aquilaria) — 苍劲盘根树干 + 琥珀结香纹 + 层叠翡翠云冠
+# Crown jewel crop for 168,888 manor tier. Grounded at z0=0, total height ~5.1m
+
+# 1. Gnarled heritage main trunk + buttress root flare
+trunk_base = revolve([
+  (0.62, 0.0),
+  (0.46, 0.35),
+  (0.34, 0.85),
+  (0.30, 1.55),
+  (0.28, 2.25),
+  (0.22, 2.65)
+], segs=10)
+  | mat("agarwood_bark", color=(0.31, 0.22, 0.16), roughness=0.86)
+
+# Sculptural buttress roots flush on z=0
+_root = cone(0.20, 0.07, 0.72, segs=7) | rot(0, 62, 0) | move(0.34, 0, 0.24)
+roots = _root
+  | add(_root | rot(0, 0, 75))
+  | add(_root | rot(0, 0, 155))
+  | add(_root | rot(0, 0, 235))
+  | add(_root | rot(0, 0, 305))
+  | align_z0(0.0)
+  | mat("agarwood_bark", color=(0.29, 0.20, 0.14), roughness=0.88)
+
+# 2. Swept twisting primary boughs
+_bough_prof = [(0.16 * cos(2 * pi * i / 8), 0.16 * sin(2 * pi * i / 8)) for i in range(8)]
+bough_1 = sweep(_bough_prof, bezier([(0.0, 0.0, 2.0), (0.55, 0.32, 2.75), (1.15, 0.65, 3.25), (1.55, 0.85, 3.55)], segs=10), scale_end=0.32)
+  | mat("agarwood_bark", color=(0.31, 0.22, 0.16), roughness=0.86)
+
+bough_2 = sweep(_bough_prof, bezier([(0.0, 0.0, 2.1), (-0.65, 0.28, 2.9), (-1.28, 0.55, 3.35), (-1.65, 0.72, 3.65)], segs=10), scale_end=0.30)
+  | mat("agarwood_bark", color=(0.31, 0.22, 0.16), roughness=0.86)
+
+bough_3 = sweep(_bough_prof, bezier([(0.0, 0.0, 2.15), (0.08, -0.68, 2.95), (0.18, -1.25, 3.50), (0.28, -1.62, 3.85)], segs=10), scale_end=0.30)
+  | mat("agarwood_bark", color=(0.31, 0.22, 0.16), roughness=0.86)
+
+bough_top = sweep(_bough_prof, bezier([(0.0, 0.0, 2.2), (-0.12, -0.05, 3.0), (0.10, 0.15, 3.75), (0.0, 0.05, 4.25)], segs=10), scale_end=0.35)
+  | mat("agarwood_bark", color=(0.31, 0.22, 0.16), roughness=0.86)
+
+# 3. Precious aged Agarwood resin heartwood incisions (smooth amber streaks hugging trunk)
+resin_1 = sphere(0.14) | scale(0.75, 0.65, 1.85) | move(0.24, 0.08, 1.32)
+  | mat("agarwood_resin", color=(0.82, 0.48, 0.12), metallic=0.22, roughness=0.26, emissive=(0.96, 0.56, 0.12), emissive_strength=1.5)
+
+resin_2 = sphere(0.13) | scale(0.75, 0.65, 1.75) | move(-0.22, 0.15, 1.78)
+  | mat("agarwood_resin", color=(0.82, 0.48, 0.12), metallic=0.22, roughness=0.26, emissive=(0.96, 0.56, 0.12), emissive_strength=1.5)
+
+resin_3 = sphere(0.12) | scale(0.75, 0.65, 1.65) | move(0.04, -0.25, 1.55)
+  | mat("agarwood_resin", color=(0.82, 0.48, 0.12), metallic=0.22, roughness=0.26, emissive=(0.96, 0.56, 0.12), emissive_strength=1.5)
+
+# 4. Sculptural layered jade canopy cushions
+canopy_main = sphere(1.45) | scale(1.18, 1.08, 0.62) | move(0.0, 0.05, 4.35)
+  | mat("agarwood_leaf_deep", color=(0.11, 0.37, 0.24), roughness=0.66)
+
+canopy_east = sphere(1.12) | scale(1.15, 1.05, 0.58) | move(1.42, 0.78, 3.72)
+  | mat("agarwood_leaf_mid", color=(0.16, 0.47, 0.29), roughness=0.62)
+
+canopy_west = sphere(1.16) | scale(1.12, 1.08, 0.60) | move(-1.48, 0.66, 3.82)
+  | mat("agarwood_leaf_mid", color=(0.16, 0.47, 0.29), roughness=0.62)
+
+canopy_south = sphere(1.08) | scale(1.10, 1.15, 0.58) | move(0.24, -1.48, 3.92)
+  | mat("agarwood_leaf_deep", color=(0.13, 0.41, 0.26), roughness=0.65)
+
+canopy_crown = sphere(0.88) | scale(1.12, 1.04, 0.55) | move(0.18, 0.12, 4.88)
+  | mat("agarwood_leaf_sun", color=(0.25, 0.58, 0.34), roughness=0.58)
+

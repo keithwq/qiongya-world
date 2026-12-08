@@ -1,0 +1,25 @@
+# 五指山高山茶树丛 (Hainan Terraced Tea Bush Cluster) — 红壤梯田垄 + 饱满茶蓬 + 翠绿春芽顶
+# Modular terraced row unit (~2.6m x 1.25m x 1.05m). Grounded at z0=0.
+
+# 1. Hainan laterite terraced soil mound
+soil_bed = box(2.55, 1.15, 0.26, z0=0)
+  | bevel(top_rim, 0.08, segs=1)
+  | mat("hainan_laterite", color=(0.48, 0.29, 0.19), roughness=0.92)
+
+# Subtle stone retaining edge along the front of the terrace
+stone_edge = box(2.60, 0.14, 0.22, z0=0) | move(0, -0.56, 0)
+  | bevel(top_rim, 0.03, segs=1)
+  | mat("terrace_stone", color=(0.56, 0.54, 0.50), roughness=0.88)
+
+# 2. Lush undulating tea bush hedge body (3 merged sculptural cushions)
+tea_body = sphere(0.62) | scale(1.12, 0.88, 0.72) | move(-0.76, 0.0, 0.54)
+  | add(sphere(0.66) | scale(1.18, 0.92, 0.78) | move(0.0, 0.04, 0.58))
+  | add(sphere(0.60) | scale(1.10, 0.88, 0.70) | move(0.76, -0.02, 0.52))
+  | mat("tea_foliage_deep", color=(0.16, 0.44, 0.22), roughness=0.68)
+
+# 3. Tender bright spring tea bud tips (春茶嫩芽) crowning the bushes
+tea_buds = sphere(0.42) | scale(1.15, 0.82, 0.45) | move(-0.74, 0.02, 0.84)
+  | add(sphere(0.46) | scale(1.22, 0.86, 0.48) | move(0.02, 0.04, 0.92))
+  | add(sphere(0.40) | scale(1.12, 0.82, 0.44) | move(0.74, -0.02, 0.82))
+  | mat("tea_spring_buds", color=(0.44, 0.74, 0.24), roughness=0.55)
+

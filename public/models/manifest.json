@@ -1,0 +1,116 @@
+{
+  "engine": "forma-3d (Rust WASM)",
+  "generatedAt": "2026-12-07T12:58:22.259Z",
+  "assets": [
+    {
+      "name": "bazaar_pavilion",
+      "glb": "/models/bazaar_pavilion.glb",
+      "bytes": 68868,
+      "parts": 8,
+      "verts": 648,
+      "faces": 696,
+      "watertight": true,
+      "elapsedMs": 82.2
+    },
+    {
+      "name": "crop_agarwood",
+      "glb": "/models/crop_agarwood.glb",
+      "bytes": 129536,
+      "parts": 14,
+      "verts": 4344,
+      "faces": 4638,
+      "watertight": true,
+      "elapsedMs": 45
+    },
+    {
+      "name": "crop_areca",
+      "glb": "/models/crop_areca.glb",
+      "bytes": 172200,
+      "parts": 3,
+      "verts": 272,
+      "faces": 286,
+      "watertight": true,
+      "elapsedMs": 202.9
+    },
+    {
+      "name": "crop_durian",
+      "glb": "/models/crop_durian.glb",
+      "bytes": 173236,
+      "parts": 9,
+      "verts": 3232,
+      "faces": 4292,
+      "watertight": true,
+      "elapsedMs": 78.2
+    },
+    {
+      "name": "crop_tea",
+      "glb": "/models/crop_tea.glb",
+      "bytes": 107324,
+      "parts": 4,
+      "verts": 2655,
+      "faces": 5274,
+      "watertight": true,
+      "elapsedMs": 58.7
+    },
+    {
+      "name": "dock_harbor",
+      "glb": "/models/dock_harbor.glb",
+      "bytes": 64868,
+      "parts": 13,
+      "verts": 1172,
+      "faces": 1210,
+      "watertight": true,
+      "elapsedMs": 17.1
+    },
+    {
+      "name": "house_168888",
+      "glb": "/models/house_168888.glb",
+      "bytes": 48288,
+      "parts": 14,
+      "verts": 744,
+      "faces": 808,
+      "watertight": true,
+      "elapsedMs": 14.3
+    },
+    {
+      "name": "house_998",
+      "glb": "/models/house_998.glb",
+      "bytes": 41440,
+      "parts": 12,
+      "verts": 622,
+      "faces": 606,
+      "watertight": true,
+      "elapsedMs": 11.5
+    },
+    {
+      "name": "house_9988",
+      "glb": "/models/house_9988.glb",
+      "bytes": 43372,
+      "parts": 14,
+      "verts": 130,
+      "faces": 95,
+      "watertight": true,
+      "elapsedMs": 13
+    },
+    {
+      "name": "island_terrain",
+      "glb": "/models/island_terrain.glb",
+      "bytes": 44756,
+      "parts": 10,
+      "verts": 254,
+      "faces": 170,
+      "watertight": true,
+      "elapsedMs": 18.2
+    },
+    {
+      "name": "resident_avatar",
+      "glb": "/models/resident_avatar.glb",
+      "bytes": 49148,
+      "parts": 6,
+      "verts": 1102,
+      "faces": 1090,
+      "watertight": true,
+      "elapsedMs": 13.9
+    }
+  ]
+}

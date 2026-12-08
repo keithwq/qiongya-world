@@ -1,0 +1,74 @@
+# 琼崖云境墟市 · 八角交易茶亭与集市摊位 (Central Hainan Bazaar Pavilion & Trading Stalls)
+# Diameter ~10.4m, Height ~6.6m, Grounded at z0=0
+
+# 1. Stepped octagonal limestone market plaza podium
+plaza_1 = cyl(5.2, 0.28, segs=8, z0=0)
+  | mat("plaza_stone", color=(0.80, 0.76, 0.68), roughness=0.84)
+
+plaza_2 = cyl(3.8, 0.28, segs=8, z0=0.26)
+  | mat("plaza_stone_top", color=(0.86, 0.82, 0.74), roughness=0.80)
+
+# 2. Central octagonal Hainan Tea & Trade Pavilion (八角亭)
+_red_col = cyl(0.14, 3.15, segs=10, z0=0.52)
+  | mat("cinnabar_pillar", color=(0.68, 0.20, 0.15), roughness=0.48)
+
+pav_cols = inst(_red_col,
+  at=[(2.65 * cos(2 * pi * i / 8), 2.65 * sin(2 * pi * i / 8), 0) for i in range(8)],
+  name="pav_col"
+)
+
+# Central round Hainan tea tasting & order-matching table
+tea_table = cyl(1.05, 0.12, segs=12, z0=1.22)
+  | add(cyl(0.32, 0.74, segs=10, z0=0.52))
+  | mat("rosewood_table", color=(0.42, 0.22, 0.12), roughness=0.48)
+
+# Tea set glowing centerpiece on table
+tea_pot = sphere(0.18) | scale(1.1, 1.1, 0.75) | move(0, 0, 1.46)
+  | mat("celadon_porcelain", color=(0.56, 0.78, 0.72), roughness=0.22)
+
+# Double-tiered octagonal sweeping pavilion roof
+roof_lo = cone(4.25, 2.35, 1.12, segs=8) | align_z0(3.52)
+  | mat("pavilion_slate", color=(0.18, 0.34, 0.36), metallic=0.2, roughness=0.48)
+
+lantern_drum = cyl(1.95, 0.62, segs=8, z0=4.55)
+  | mat("bazaar_lantern_glow", color=(1.0, 0.82, 0.42), emissive=(1.0, 0.72, 0.26), emissive_strength=1.9, roughness=0.28)
+
+roof_hi = cone(2.85, 0.32, 1.25, segs=8) | align_z0(5.05)
+  | mat("pavilion_slate", color=(0.18, 0.34, 0.36), metallic=0.2, roughness=0.48)
+
+spire = revolve([(0.24, 0.0), (0.12, 0.22), (0.18, 0.38), (0.03, 0.78)], segs=10) | move(0, 0, 6.22)
+  | mat("bazaar_gold", color=(0.90, 0.72, 0.24), metallic=0.88, roughness=0.24)
+
+# Hanging festival lanterns between pavilion pillars
+_flant = sphere(0.18) | scale(1.0, 1.0, 1.25)
+  | mat("red_lantern", color=(0.92, 0.24, 0.16), emissive=(0.98, 0.35, 0.14), emissive_strength=2.0, roughness=0.35)
+
+lanterns = inst(_flant,
+  at=[(2.95 * cos(2 * pi * i / 8 + pi / 8), 2.95 * sin(2 * pi * i / 8 + pi / 8), 3.30) for i in range(8)],
+  name="lantern"
+)
+
+# 3. Three surrounding tropical market trading stalls (农产品提货权交易摊)
+_stall_counter = box(1.85, 0.85, 0.85, z0=0.26)
+  | mat("stall_wood", color=(0.56, 0.38, 0.22), roughness=0.78)
+_stall_p1 = cyl(0.05, 1.95, segs=6, z0=0.26) | move(-0.85, -0.35, 0) | mat("stall_wood", color=(0.45, 0.28, 0.16), roughness=0.8)
+_stall_p2 = cyl(0.05, 1.95, segs=6, z0=0.26) | move(0.85, -0.35, 0) | mat("stall_wood", color=(0.45, 0.28, 0.16), roughness=0.8)
+_stall_p3 = cyl(0.05, 1.75, segs=6, z0=0.26) | move(-0.85, 0.35, 0) | mat("stall_wood", color=(0.45, 0.28, 0.16), roughness=0.8)
+_stall_p4 = cyl(0.05, 1.75, segs=6, z0=0.26) | move(0.85, 0.35, 0) | mat("stall_wood", color=(0.45, 0.28, 0.16), roughness=0.8)
+_stall_awning = box(2.15, 1.25, 0.10, z0=0) | rot(12, 0, 0) | move(0, 0, 2.15)
+  | mat("stall_awning", color=(0.86, 0.42, 0.24), roughness=0.76)
+
+_stall_frame = _stall_counter | add(_stall_p1) | add(_stall_p2) | add(_stall_p3) | add(_stall_p4)
+
+stall_bases = inst(_stall_frame,
+  at=[(4.15, 0.0, 0.0), (-2.08, 3.60, 0.0), (-2.08, -3.60, 0.0)],
+  rot=[(0, 0, 90), (0, 0, 210), (0, 0, 330)],
+  name="stall_base"
+)
+
+stall_awnings = inst(_stall_awning,
+  at=[(4.15, 0.0, 0.0), (-2.08, 3.60, 0.0), (-2.08, -3.60, 0.0)],
+  rot=[(0, 0, 90), (0, 0, 210), (0, 0, 330)],
+  name="stall_awning"
+)
+

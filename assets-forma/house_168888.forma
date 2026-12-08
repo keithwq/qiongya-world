@@ -1,0 +1,75 @@
+# ¥168,888 庄园岛主 · 传世沉香海景会所庄园 (Flagship Agarwood Seaview Resort Manor)
+# Footprint ~9.0m x 7.8m, Height ~6.5m, Grounded at z0=0
+
+# 1. Multi-tiered volcanic basalt & travertine ceremonial podium
+base_lower = box(9.0, 7.6, 0.42, z0=0)
+  | bevel(top_rim, 0.06, segs=1)
+  | mat("volcanic_basalt", color=(0.26, 0.27, 0.29), roughness=0.84)
+
+base_upper = box(7.6, 6.2, 0.38, z0=0.40) | move(0, 0.35, 0)
+  | bevel(top_rim, 0.05, segs=1)
+  | mat("travertine_stone", color=(0.86, 0.82, 0.74), roughness=0.76)
+
+# Wide ceremonial front staircase
+stairs = box(2.8, 0.95, 0.22, z0=0.0) | move(0, -3.55, 0)
+  | add(box(2.8, 0.65, 0.42, z0=0.0) | move(0, -3.22, 0))
+  | add(box(2.8, 0.42, 0.62, z0=0.0) | move(0, -2.92, 0))
+  | mat("travertine_stone", color=(0.86, 0.82, 0.74), roughness=0.76)
+
+# 2. Flanking turquoise infinity reflection pools (refractive/translucent water!)
+pool_left = box(2.4, 1.35, 0.22, z0=0.38) | move(-2.85, -2.72, 0)
+  | mat("infinity_water", color=(0.12, 0.74, 0.78, 0.82), transmission=0.65, ior=1.33, roughness=0.08)
+
+pool_right = box(2.4, 1.35, 0.22, z0=0.38) | move(2.85, -2.72, 0)
+  | mat("infinity_water", color=(0.12, 0.74, 0.78, 0.82), transmission=0.65, ior=1.33, roughness=0.08)
+
+# 3. Grand rosewood / Hainan Huanghuali timber colonnade & luminous glass atrium
+hall_glow = box(5.4, 4.0, 2.75, z0=0.76) | move(0, 0.65, 0)
+  | mat("amber_shoji_hall", color=(1.0, 0.82, 0.48), emissive=(1.0, 0.72, 0.30), emissive_strength=1.35, roughness=0.30)
+
+# Structural Huanghuali hardwood beams & perimeter pillars
+_hcol = cyl(0.14, 2.95, segs=10, z0=0.76)
+  | mat("huanghuali_wood", color=(0.38, 0.17, 0.10), roughness=0.45)
+
+pillars = inst(_hcol,
+  at=[
+    (-3.2, -1.9, 0), (-1.1, -1.9, 0), (1.1, -1.9, 0), (3.2, -1.9, 0),
+    (-3.2, 0.65, 0), (3.2, 0.65, 0),
+    (-3.2, 2.95, 0), (-1.1, 2.95, 0), (1.1, 2.95, 0), (3.2, 2.95, 0)
+  ],
+  name="rosewood_col"
+)
+
+# Horizontal dark-wood frieze beam wrapping the lower hall
+beam_frame = box(6.8, 5.2, 0.24, z0=3.55) | move(0, 0.55, 0)
+  | mat("huanghuali_wood", color=(0.38, 0.17, 0.10), roughness=0.45)
+
+# 4. Lower sweeping overhanging pavilion eaves (deep bronze-jade roof)
+eave_lower = cone(5.35, 3.65, 0.88, segs=4) | rot(0, 0, 45) | scale(1.12, 0.92, 1.0) | align_z0(3.68) | move(0, 0.55, 0)
+  | mat("bronze_jade_roof", color=(0.14, 0.34, 0.30), metallic=0.25, roughness=0.42)
+
+# Upper clerestory lantern gallery (2nd tier glowing hall)
+upper_lantern = box(3.6, 2.7, 0.95, z0=4.42) | move(0, 0.55, 0)
+  | mat("upper_glow", color=(1.0, 0.86, 0.54), emissive=(1.0, 0.76, 0.36), emissive_strength=1.6, roughness=0.28)
+
+# Upper sweeping double-eave roof crown
+eave_upper = cone(3.85, 0.55, 1.28, segs=4) | rot(0, 0, 45) | scale(1.14, 0.94, 1.0) | align_z0(5.20) | move(0, 0.55, 0)
+  | mat("bronze_jade_roof", color=(0.14, 0.34, 0.30), metallic=0.25, roughness=0.42)
+
+# Brushed gold manor ridge crown & finial spire
+gold_finial = revolve([(0.34, 0.0), (0.20, 0.16), (0.14, 0.34), (0.22, 0.50), (0.04, 0.82)], segs=12)
+  | move(0, 0.55, 6.38)
+  | mat("brushed_gold", color=(0.88, 0.70, 0.26), metallic=0.88, roughness=0.24)
+
+# Brushed gold corner trim accents on lower roof
+gold_trim = box(6.95, 5.35, 0.08, z0=3.68) | move(0, 0.55, 0)
+  | mat("brushed_gold", color=(0.88, 0.70, 0.26), metallic=0.88, roughness=0.24)
+
+# 5. Ceremonial Agarwood Incense Censer (沉香博山炉) on the front viewing deck
+censer_base = revolve([(0.36, 0.0), (0.24, 0.18), (0.18, 0.45), (0.34, 0.62), (0.30, 0.84), (0.16, 0.94)], segs=12)
+  | move(0, -2.35, 0.76)
+  | mat("aged_bronze", color=(0.42, 0.31, 0.18), metallic=0.75, roughness=0.35)
+
+censer_ember = sphere(0.14) | move(0, -2.35, 1.66)
+  | mat("agarwood_ember", color=(1.0, 0.64, 0.16), emissive=(1.0, 0.56, 0.10), emissive_strength=2.5, roughness=0.2)
+

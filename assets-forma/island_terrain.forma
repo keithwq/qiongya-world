@@ -1,0 +1,81 @@
+# 琼崖·云境庄园 主海岛三维地形 (Qiongya Tiered Tropical Island Landmass)
+# Diameter ~92m, multi-elevation terraced Hainan topography grounded at seabed z=-2.2m
+# Exact elevation tiers for clean building & walking placement:
+#   - Golden Sand Beach Shelf: z = 0.25m (outer ring)
+#   - Tier 1 Coastal Lowland (槟榔林 / 云境墟市 / ¥998 农舍区 / 提货码头): z = 1.20m
+#   - Tier 2 Mid-Hillside Terrace (五指山茶园 / 树熟榴莲园 / ¥9,988 南洋小院区): z = 3.20m
+#   - Tier 3 Volcanic High Ridge (千年沉香秘境 / ¥168,888 海景庄园领地): z = 5.60m
+
+# 1. Submerged coral reef & golden sand beach island base (z0=-2.2 to z=0.35)
+beach_base = extrude2d([
+  (44.0, -4.0), (41.0, 14.0), (32.0, 29.0), (16.0, 39.0), (-4.0, 42.0),
+  (-24.0, 38.0), (-38.0, 24.0), (-43.0, 4.0), (-40.0, -16.0), (-28.0, -32.0),
+  (-10.0, -40.0), (12.0, -41.0), (30.0, -32.0), (41.0, -19.0)
+], -2.2, 0.35)
+  | bevel(top_rim, 0.25, segs=1)
+  | mat("hainan_sand", color=(0.92, 0.84, 0.64), roughness=0.88)
+
+# 2. Tier 1 Coastal Lush Lowland Plateau (top surface exactly z=1.20m)
+lowland = extrude2d([
+  (37.5, -3.0), (34.5, 12.0), (26.5, 25.0), (12.0, 33.5), (-5.0, 36.0),
+  (-21.0, 32.0), (-33.0, 19.5), (-37.0, 2.0), (-34.0, -14.0), (-23.0, -27.5),
+  (-8.0, -34.0), (10.0, -35.0), (25.5, -26.5), (35.0, -16.0)
+], 0.20, 1.20)
+  | bevel(top_rim, 0.32, segs=1)
+  | mat("coastal_meadow", color=(0.38, 0.66, 0.28), roughness=0.86)
+
+# 3. Tier 2 Mid-Hillside Terrace (North-West & North crescent for Tea + Durian + 9988 Villas, top z=3.20m)
+mid_terrace = extrude2d([
+  (26.0, 6.0), (23.0, 19.0), (11.0, 28.5), (-6.0, 31.0),
+  (-21.0, 26.5), (-30.0, 14.0), (-31.0, -3.0), (-22.0, -12.0),
+  (-9.0, -6.0), (4.0, 2.0), (17.0, 1.0)
+], 1.05, 3.20)
+  | bevel(top_rim, 0.45, segs=1)
+  | mat("hillside_emerald", color=(0.28, 0.56, 0.24), roughness=0.86)
+
+# Continuous solid stone ramps sloping UP from Lowland (z=1.20) to Mid-Terrace (z=3.20)
+ramp_mid = box(5.4, 11.4, 2.4, z0=0) | rot(-11.2, 0, -14) | move(-4.5, -1.6, 0.92)
+  | mat("stone_path", color=(0.78, 0.74, 0.65), roughness=0.86)
+
+# Second continuous scenic ramp on East side
+ramp_east = box(4.6, 10.4, 2.4, z0=0) | rot(-11.8, 0, 10) | move(18.5, 3.0, 0.92)
+  | mat("stone_path", color=(0.78, 0.74, 0.65), roughness=0.86)
+
+# 4. Tier 3 High Volcanic Sanctuary Ridge (North-West Peak for 沉香古林 + ¥168,888 沉香海景庄园, top z=5.60m)
+high_ridge = extrude2d([
+  (6.0, 14.0), (2.0, 24.5), (-11.0, 27.0), (-22.5, 21.0),
+  (-25.5, 9.5), (-18.0, 2.5), (-6.0, 6.5)
+], 3.05, 5.60)
+  | bevel(top_rim, 0.55, segs=1)
+  | mat("sanctuary_jade", color=(0.20, 0.46, 0.24), roughness=0.85)
+
+# Continuous ceremonial ramp sloping UP from Mid-Terrace (z=3.20) to High Sanctuary (z=5.60)
+ramp_high = box(4.8, 11.0, 2.6, z0=0) | rot(-13.2, 0, 22) | move(-2.4, 10.8, 2.94)
+  | mat("stone_path", color=(0.80, 0.76, 0.68), roughness=0.85)
+
+# 5. Scenic Central Stone Footpath Rings connecting Bazaar, Pier, and Residential Zones
+path_bazaar_ring = cyl(7.2, 0.08, segs=24, z0=1.18) | move(4.0, -11.0, 0)
+  | mat("stone_path", color=(0.80, 0.75, 0.65), roughness=0.88)
+
+path_to_dock = box(24.0, 2.8, 0.08, z0=1.18) | rot(0, 0, -10) | move(21.0, -13.5, 0)
+  | mat("stone_path", color=(0.80, 0.75, 0.65), roughness=0.88)
+
+# 6. Sculptural coastal volcanic boulders (海南火山礁石) around shoreline
+_rock = sphere(2.2) | scale(1.3, 0.9, 0.75)
+  | mat("volcanic_rock", color=(0.34, 0.35, 0.37), roughness=0.90)
+
+rocks = inst(_rock,
+  at=[
+    (36.0, 21.0, 0.2), (38.5, 18.0, -0.1), (-36.0, 21.0, 0.3),
+    (-39.0, -11.0, 0.1), (-24.0, -33.0, 0.0), (24.0, -31.0, 0.2),
+    (-14.0, 37.5, 0.2), (16.0, 35.5, 0.1)
+  ],
+  rot=[(0, 0, i * 47) for i in range(8)],
+  scale=[(1.1, 0.9, 0.8), (0.7, 0.8, 0.6), (1.3, 1.0, 0.9), (1.0, 1.2, 0.7), (0.9, 0.8, 0.7), (1.2, 0.9, 0.8), (1.1, 1.1, 0.9), (0.8, 0.9, 0.7)],
+  name="coastal_rock"
+)
+
+# 7. Sacred Jade Pond on High Sanctuary Ridge
+mountain_pond = cyl(3.4, 0.14, segs=18, z0=5.54) | scale(1.25, 0.85, 1.0) | move(-16.5, 18.5, 0)
+  | mat("jade_spring", color=(0.14, 0.72, 0.74, 0.86), transmission=0.65, ior=1.33, roughness=0.06)
+

@@ -1,0 +1,91 @@
+# ¥9,988 联合园主 · 海南南洋骑楼风情小院 (Nanyang Qilou Tropical Courtyard Villa)
+# Footprint ~6.4m x 5.8m, Height ~5.3m, Grounded at z0=0
+
+# 1. Coral-stone courtyard plinth & low courtyard garden wall
+plinth = box(6.4, 5.8, 0.34, z0=0)
+  | bevel(top_rim, 0.05, segs=1)
+  | mat("coral_stone", color=(0.78, 0.74, 0.66), roughness=0.86)
+
+wall_l = box(0.22, 2.2, 0.68, z0=0.32) | move(-3.0, -1.65, 0)
+  | mat("nanyang_cream", color=(0.94, 0.89, 0.78), roughness=0.78)
+wall_r = box(0.22, 2.2, 0.68, z0=0.32) | move(3.0, -1.65, 0)
+  | mat("nanyang_cream", color=(0.94, 0.89, 0.78), roughness=0.78)
+wall_fl = box(1.95, 0.22, 0.68, z0=0.32) | move(-2.05, -2.72, 0)
+  | mat("nanyang_cream", color=(0.94, 0.89, 0.78), roughness=0.78)
+wall_fr = box(1.95, 0.22, 0.68, z0=0.32) | move(2.05, -2.72, 0)
+  | mat("nanyang_cream", color=(0.94, 0.89, 0.78), roughness=0.78)
+
+# Courtyard gate pillars
+_gpost = box(0.34, 0.34, 1.12, z0=0.32)
+  | mat("coral_pillar", color=(0.86, 0.80, 0.69), roughness=0.76)
+gate_posts = inst(_gpost, at=[(-1.02, -2.72, 0), (1.02, -2.72, 0)], name="gate_pillar")
+
+# 2. Main two-story Nanyang Qilou villa body
+main_body = box(4.8, 3.4, 3.65, z0=0.32) | move(0, 0.95, 0)
+  | bevel(vertical, 0.08, segs=1)
+  | mat("nanyang_cream", color=(0.95, 0.89, 0.77), roughness=0.76)
+
+# Signature Qilou covered veranda (1st floor arcade) & 2nd floor balcony deck
+arcade_deck = box(5.1, 1.45, 0.18, z0=2.12) | move(0, -1.25, 0)
+  | mat("nanyang_trim", color=(0.90, 0.83, 0.70), roughness=0.74)
+
+# Arcade colonnade pillars
+_apillar = box(0.28, 0.28, 1.85, z0=0.32)
+  | mat("coral_pillar", color=(0.90, 0.84, 0.72), roughness=0.74)
+arcade_pillars = inst(_apillar,
+  at=[(-2.25, -1.78, 0), (-0.75, -1.78, 0), (0.75, -1.78, 0), (2.25, -1.78, 0)],
+  name="arcade_col"
+)
+
+# Balcony turquoise parapet rail
+balcony_rail = box(5.05, 0.12, 0.62, z0=2.28) | move(0, -1.90, 0)
+  | mat("tropical_teal", color=(0.16, 0.56, 0.56), roughness=0.58)
+balcony_side_l = box(0.12, 1.25, 0.62, z0=2.28) | move(-2.46, -1.32, 0)
+  | mat("tropical_teal", color=(0.16, 0.56, 0.56), roughness=0.58)
+balcony_side_r = box(0.12, 1.25, 0.62, z0=2.28) | move(2.46, -1.32, 0)
+  | mat("tropical_teal", color=(0.16, 0.56, 0.56), roughness=0.58)
+
+# Ornate Nanyang pediment cornice sealed flush under terracotta gable
+pediment = extrude2d([(-2.55, 0.0), (-1.4, 0.62), (0.0, 1.18), (1.4, 0.62), (2.55, 0.0)], -1.85, 1.85)
+  | rot(90, 0, 0) | move(0, 0.95, 3.92)
+  | mat("nanyang_apricot", color=(0.92, 0.84, 0.70), roughness=0.72)
+
+# 3. Terracotta pitched tiled roof
+roof_prof = [(-2.95, 0.0), (0.0, 1.38), (2.95, 0.0), (2.68, -0.15), (0.0, 1.12), (-2.68, -0.15)]
+terracotta_roof = extrude2d(roof_prof, -2.05, 2.05) | rot(90, 0, 0) | move(0, 0.95, 3.92)
+  | mat("terracotta_tile", color=(0.74, 0.31, 0.20), roughness=0.72)
+
+roof_ridge = box(0.24, 4.25, 0.18, z0=5.22) | move(0, 0.95, 0)
+  | mat("terracotta_dark", color=(0.56, 0.22, 0.14), roughness=0.68)
+
+# 4. Turquoise louvered shutters & warm glowing windows + wooden double doors
+door_main = box(1.05, 0.14, 1.65, z0=0.34) | move(0, -0.76, 0)
+  | mat("teak_door", color=(0.38, 0.22, 0.13), roughness=0.65)
+
+_win_glow = box(0.74, 0.12, 0.92, z0=0)
+  | mat("villa_glow", color=(1.0, 0.86, 0.52), emissive=(1.0, 0.78, 0.38), emissive_strength=1.5, roughness=0.25)
+
+windows = inst(_win_glow,
+  at=[(-1.48, -0.76, 0.92), (1.48, -0.76, 0.92), (-1.45, -0.76, 2.72), (0.0, -0.76, 2.72), (1.45, -0.76, 2.72)],
+  name="win"
+)
+
+_shutter = box(0.24, 0.14, 0.94, z0=0)
+  | mat("tropical_teal", color=(0.16, 0.56, 0.56), roughness=0.58)
+
+shutters = inst(_shutter,
+  at=[
+    (-1.98, -0.77, 2.72), (-0.92, -0.77, 2.72),
+    (-0.52, -0.77, 2.72), (0.52, -0.77, 2.72),
+    (0.92, -0.77, 2.72), (1.98, -0.77, 2.72)
+  ],
+  name="shutter"
+)
+
+# Courtyard decorative terracotta pots with green plants
+_pot = cone(0.22, 0.30, 0.36, segs=10, z0=0.32) | mat("terracotta_pot", color=(0.70, 0.34, 0.22), roughness=0.78)
+pots = inst(_pot, at=[(-2.25, -2.18, 0), (2.25, -2.18, 0)], name="pot")
+
+_bush = sphere(0.28) | scale(1.0, 1.0, 0.85) | mat("courtyard_plant", color=(0.24, 0.58, 0.26), roughness=0.6)
+plants = inst(_bush, at=[(-2.25, -2.18, 0.82), (2.25, -2.18, 0.82)], name="bush")
+

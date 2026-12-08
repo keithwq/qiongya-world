@@ -1,0 +1,67 @@
+# ¥998 轻享居民 · 海南黎族船型茅草农舍 (Li-style Boat-Roof Bamboo Thatch Cottage)
+# Footprint ~4.6m x 4.0m, Height ~3.6m, Grounded at z0=0
+
+# 1. Timber stilt pilings & raised porch deck
+_post = cyl(0.11, 0.52, segs=8, z0=0)
+  | mat("dark_teak", color=(0.36, 0.22, 0.13), roughness=0.82)
+stilts = inst(_post,
+  at=[(-1.8, -1.5, 0), (0, -1.5, 0), (1.8, -1.5, 0), (-1.8, 0.0, 0), (1.8, 0.0, 0), (-1.8, 1.5, 0), (0, 1.5, 0), (1.8, 1.5, 0)],
+  name="stilt"
+)
+
+deck = box(4.2, 3.6, 0.16, z0=0.45)
+  | bevel(top_rim, 0.03, segs=1)
+  | mat("hainan_teak", color=(0.48, 0.30, 0.18), roughness=0.78)
+
+# Front entry steps
+step1 = box(1.2, 0.38, 0.16, z0=0.0) | move(0, -1.95, 0)
+  | mat("hainan_teak", color=(0.48, 0.30, 0.18), roughness=0.78)
+step2 = box(1.2, 0.38, 0.16, z0=0.22) | move(0, -1.72, 0)
+  | mat("hainan_teak", color=(0.48, 0.30, 0.18), roughness=0.78)
+
+# 2. Woven bamboo plaster walls
+walls = box(3.2, 2.3, 1.85, z0=0.60) | move(0, 0.32, 0)
+  | mat("bamboo_wall", color=(0.88, 0.79, 0.64), roughness=0.82)
+
+# Timber wall corner posts & porch columns
+_col = cyl(0.08, 1.95, segs=8, z0=0.58)
+  | mat("dark_teak", color=(0.36, 0.22, 0.13), roughness=0.80)
+columns = inst(_col,
+  at=[(-1.58, -0.82, 0), (1.58, -0.82, 0), (-1.58, 1.46, 0), (1.58, 1.46, 0), (-1.58, -1.55, 0), (1.58, -1.55, 0)],
+  name="pillar"
+)
+
+# Door & glowing tropical lattice windows
+door = box(0.76, 0.12, 1.38, z0=0.62) | move(0, -0.84, 0)
+  | mat("dark_wood", color=(0.34, 0.20, 0.12), roughness=0.72)
+
+win_l = box(0.55, 0.12, 0.55, z0=1.22) | move(-0.98, -0.84, 0)
+  | mat("warm_window", color=(1.0, 0.84, 0.48), emissive=(1.0, 0.76, 0.35), emissive_strength=1.4, roughness=0.3)
+
+win_r = box(0.55, 0.12, 0.55, z0=1.22) | move(0.98, -0.84, 0)
+  | mat("warm_window", color=(1.0, 0.84, 0.48), emissive=(1.0, 0.76, 0.35), emissive_strength=1.4, roughness=0.3)
+
+# 3. Signature Hainan Li boat-shaped arched thatch roof (extruded curved gable along Y)
+roof_profile = [
+  (-2.55, 2.15), (-1.95, 2.75), (-1.05, 3.25), (0.0, 3.52),
+  (1.05, 3.25), (1.95, 2.75), (2.55, 2.15),
+  (2.25, 2.02), (1.65, 2.52), (0.85, 2.95), (0.0, 3.16),
+  (-0.85, 2.95), (-1.65, 2.52), (-2.25, 2.02)
+]
+thatch_roof = extrude2d(roof_profile, -2.05, 2.05) | rot(90, 0, 0)
+  | mat("golden_thatch", color=(0.76, 0.60, 0.30), roughness=0.92)
+
+# Bamboo roof ridge & crossed traditional Li finials
+ridge = cyl(0.08, 4.35, segs=8, axis=y) | move(0, 0, 3.52)
+  | mat("bamboo_ridge", color=(0.52, 0.35, 0.18), roughness=0.75)
+
+# Porch bamboo lantern (warm welcoming glow)
+lantern = cyl(0.11, 0.24, segs=8) | move(1.22, -1.48, 2.12)
+  | mat("porch_lantern", color=(1.0, 0.80, 0.42), emissive=(1.0, 0.72, 0.28), emissive_strength=2.2, roughness=0.25)
+
+# Harvest rattan basket filled with fresh green produce on the porch
+basket = cone(0.20, 0.28, 0.34, segs=10, z0=0.60) | move(-1.18, -1.28, 0)
+  | mat("rattan_basket", color=(0.68, 0.50, 0.26), roughness=0.88)
+basket_crop = sphere(0.22) | scale(1.0, 1.0, 0.55) | move(-1.18, -1.28, 0.94)
+  | mat("fresh_harvest", color=(0.48, 0.72, 0.22), roughness=0.52)
+

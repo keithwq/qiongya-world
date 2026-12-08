@@ -1,0 +1,69 @@
+# 琼崖提货港湾 · 实物发货码头与传统琼崖帆船 (Physical Delivery Harbor Pier & Cargo Sailboat)
+# Extends along +X from x=0 to x=11m, Grounded at waterline z=0
+
+# 1. Timber pier pilings
+_pile = cyl(0.16, 2.2, segs=8, z0=-1.1)
+  | mat("weathered_timber", color=(0.36, 0.26, 0.18), roughness=0.90)
+
+pilings = inst(_pile,
+  at=[
+    (0.8, -1.2, 0), (0.8, 1.2, 0),
+    (3.2, -1.2, 0), (3.2, 1.2, 0),
+    (5.6, -1.2, 0), (5.6, 1.2, 0),
+    (8.0, -1.2, 0), (8.0, 1.2, 0),
+    (10.2, -1.2, 0), (10.2, 1.2, 0)
+  ],
+  name="pile"
+)
+
+# Pier timber deck planking
+pier_deck = box(10.8, 2.8, 0.24, z0=0.82) | move(5.4, 0, 0)
+  | bevel(top_rim, 0.03, segs=1)
+  | mat("pier_planks", color=(0.56, 0.40, 0.25), roughness=0.82)
+
+# Harbor beacon gate archway at pier entrance
+arch_l = box(0.24, 0.24, 3.1, z0=1.02) | move(1.2, -1.22, 0)
+  | mat("harbor_red", color=(0.66, 0.22, 0.16), roughness=0.60)
+arch_r = box(0.24, 0.24, 3.1, z0=1.02) | move(1.2, 1.22, 0)
+  | mat("harbor_red", color=(0.66, 0.22, 0.16), roughness=0.60)
+arch_top = box(0.36, 3.1, 0.28, z0=3.92) | move(1.2, 0, 0)
+  | mat("harbor_red", color=(0.66, 0.22, 0.16), roughness=0.60)
+beacon = sphere(0.22) | move(1.2, 0, 3.65)
+  | mat("harbor_beacon", color=(1.0, 0.84, 0.42), emissive=(1.0, 0.74, 0.25), emissive_strength=2.4, roughness=0.2)
+
+# Stacked cold-chain harvest export crates on pier (durian, tea, agarwood)
+crate_durian = box(0.85, 0.85, 0.72, z0=1.06) | move(4.6, 0.72, 0)
+  | bevel(all, 0.03, segs=1)
+  | mat("crate_gold", color=(0.78, 0.64, 0.24), roughness=0.72)
+
+crate_tea = box(0.78, 0.78, 0.66, z0=1.06) | move(5.55, 0.74, 0)
+  | bevel(all, 0.03, segs=1)
+  | mat("crate_jade", color=(0.24, 0.56, 0.36), roughness=0.72)
+
+crate_agar = box(0.72, 0.72, 0.58, z0=1.74) | move(5.05, 0.74, 0)
+  | bevel(all, 0.03, segs=1)
+  | mat("crate_mahogany", color=(0.48, 0.22, 0.14), roughness=0.58)
+
+# 2. Moored Traditional Hainan Wooden Sailboat (琼崖帆船) alongside the pier
+boat_hull = loft([
+  (-0.35, [(-1.4, 0.0), (-0.7, 0.48), (0.7, 0.48), (1.5, 0.0), (0.7, -0.48), (-0.7, -0.48)]),
+  (0.18, [(-2.1, 0.0), (-1.1, 0.85), (1.0, 0.85), (2.3, 0.0), (1.0, -0.85), (-1.1, -0.85)]),
+  (0.62, [(-2.4, 0.0), (-1.2, 0.96), (1.1, 0.96), (2.6, 0.0), (1.1, -0.96), (-1.2, -0.96)])
+], segs=16) | move(7.8, -2.95, 0)
+  | mat("boat_teak", color=(0.44, 0.25, 0.14), roughness=0.68)
+
+boat_cabin = box(1.35, 1.05, 0.78, z0=0.58) | move(7.0, -2.95, 0)
+  | bevel(top_rim, 0.08, segs=1)
+  | mat("cabin_bamboo", color=(0.76, 0.60, 0.36), roughness=0.78)
+
+boat_mast = cyl(0.075, 4.4, segs=8, z0=0.55) | move(8.15, -2.95, 0)
+  | mat("mast_wood", color=(0.38, 0.24, 0.14), roughness=0.75)
+
+# Ribbed Hainan junk canvas sail
+boat_sail = box(0.08, 1.85, 2.75, z0=1.55) | rot(0, 0, -14) | move(8.35, -2.95, 0)
+  | bevel(all, 0.02, segs=1)
+  | mat("canvas_sail", color=(0.96, 0.92, 0.82), roughness=0.82)
+
+boat_lantern = sphere(0.14) | move(6.3, -2.95, 1.48)
+  | mat("boat_glow", color=(1.0, 0.82, 0.42), emissive=(1.0, 0.74, 0.28), emissive_strength=2.2, roughness=0.2)
+
